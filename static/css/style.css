@@ -1,0 +1,192 @@
+:root {
+    --primary-color: #4f46e5;
+    --secondary-color: #7c3aed;
+    --background-color: #f3f4f6;
+    --widget-background: #ffffff;
+    --bot-message-bg: #e5e7eb;
+    --user-message-bg: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    --text-color: #111827;
+    --subtle-text-color: #6b7280;
+    --light-text-color: #ffffff;
+    --border-color: #d1d5db;
+    --approve-color: #10b981;
+    --reject-color: #ef4444;
+    --font-family: 'Poppins', sans-serif;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    margin: 0;
+    color: var(--text-color);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes quickball-pop { 0% { transform: scale(0); } 80% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes typing-dots { 0%, 20% { transform: translateY(0); } 40% { transform: translateY(-5px); } 60%, 100% { transform: translateY(0); } }
+
+/* --- Dashboard --- */
+#dashboard {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+.dashboard-header { margin-bottom: 40px; animation: fadeIn 0.8s ease-out; }
+.dashboard-header h1 { font-size: 2.5rem; font-weight: 700; color: var(--text-color); }
+.dashboard-header p { font-size: 1.1rem; color: var(--subtle-text-color); max-width: 600px; margin: 10px auto 0; }
+.grievance-cards-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.grievance-card {
+    background-color: var(--widget-background);
+    padding: 30px; border-radius: 16px; box-shadow: var(--shadow-md);
+    cursor: default;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left; border: 1px solid var(--border-color);
+}
+.grievance-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.card-icon {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--light-text-color); margin-bottom: 20px;
+}
+.card-icon svg { width: 28px; height: 28px; }
+.grievance-card h3 { margin: 0 0 10px 0; font-size: 1.25rem; font-weight: 600; }
+.grievance-card p { margin: 0; color: var(--subtle-text-color); }
+
+/* --- Chatbot Backdrop --- */
+#chatbot-backdrop {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+#chatbot-backdrop:not(.hidden) {
+    opacity: 1;
+}
+
+/* --- Quickball Icon --- */
+#quickball-container {
+    position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    cursor: pointer; box-shadow: var(--shadow-lg); z-index: 1001;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    animation: quickball-pop 0.5s ease-out 1s backwards;
+}
+#quickball-container.hidden { transform: scale(0); opacity: 0; }
+#quickball-container:hover { transform: scale(1.1); box-shadow: 0 15px 25px -5px rgb(79 70 229 / 0.4); }
+#quickball-container svg { color: white; width: 32px; height: 32px; }
+
+/* --- Chatbot Container (Corner Widget) --- */
+#chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 400px;
+    height: calc(100vh - 120px);
+    max-height: 600px;
+    background-color: var(--widget-background);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+    transform-origin: bottom right;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#chatbot-container.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+#chatbot-container.hidden { display: none; }
+
+/* Chatbot Header */
+#chatbot-header {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+#chatbot-header h3 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+#close-chatbot {
+    background: rgba(255, 255, 255, 0.2); border: none; color: white;
+    font-size: 1.5rem; cursor: pointer; border-radius: 50%; width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center; transition: background-color 0.2s;
+}
+#close-chatbot:hover { background-color: rgba(255, 255, 255, 0.3); }
+
+/* Messages Area */
+#chatbot-messages { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.chat-message { padding: 10px 18px; border-radius: 18px; max-width: 80%; line-height: 1.5; animation: fadeIn 0.5s ease-out; }
+.bot-message { background-color: var(--bot-message-bg); color: var(--text-color); align-self: flex-start; border-bottom-left-radius: 5px; }
+.user-message { background: var(--user-message-bg); color: var(--light-text-color); align-self: flex-end; border-bottom-right-radius: 5px; }
+.chat-message p { margin: 0; }
+.bot-message p strong { color: var(--primary-color); }
+
+/* Typing Indicator */
+#typing-indicator { display: flex; align-items: center; padding: 10px 18px; opacity: 0; transition: opacity 0.3s; }
+#typing-indicator.visible { opacity: 1; }
+#typing-indicator .dot { width: 8px; height: 8px; background-color: #9ca3af; border-radius: 50%; margin: 0 3px; animation: typing-dots 1.2s infinite ease-in-out; }
+#typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+#typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Input Area */
+#chatbot-input-area {
+    border-top: 1px solid var(--border-color); padding: 15px 20px;
+    background-color: #f9fafb; flex-shrink: 0;
+    border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
+}
+#chatbot-form { display: flex; align-items: center; gap: 10px; background-color: var(--widget-background); border-radius: 12px; padding: 5px; border: 1px solid var(--border-color); }
+#user-input { flex-grow: 1; border: none; background: none; padding: 10px 12px; font-size: 1rem; outline: none; font-family: var(--font-family); color: var(--text-color); }
+#user-input:disabled { background-color: #f9fafb; cursor: not-allowed; }
+#chatbot-form button { background: none; border: none; cursor: pointer; padding: 8px; color: var(--subtle-text-color); display: flex; align-items: center; justify-content: center; transition: color 0.2s; }
+#chatbot-form button:hover { color: var(--primary-color); }
+#send-button { background-color: var(--primary-color); color: white; border-radius: 8px; }
+
+/* Action Buttons */
+#action-button-container { padding: 5px 0 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; animation: fadeIn 0.4s ease-out; }
+.action-btn {
+    padding: 10px 20px; border-radius: 10px; border: 1px solid var(--border-color);
+    background-color: var(--widget-background); cursor: pointer; font-weight: 500;
+    transition: all 0.2s ease-in-out; text-align: center;
+}
+.action-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.action-btn.approve-btn { border-color: var(--approve-color); color: var(--approve-color); }
+.action-btn.approve-btn:hover { background-color: var(--approve-color); color: white; }
+.action-btn.reject-btn { border-color: var(--reject-color); color: var(--reject-color); }
+.action-btn.reject-btn:hover { background-color: var(--reject-color); color: white; }
+.action-btn.location-btn { border-color: var(--primary-color); color: var(--primary-color); }
+.action-btn.location-btn:hover { background-color: var(--primary-color); color: white; }
+
+#file-preview-container { font-size: 0.85rem; color: var(--subtle-text-color); padding: 5px; text-align: center; }
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .dashboard-header h1 { font-size: 1.8rem; }
+    .grievance-cards-container { grid-template-columns: 1fr; gap: 20px; }
+
+    #chatbot-container {
+        width: calc(100% - 20px);
+        height: calc(100% - 80px);
+        max-height: 85vh;
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        transform-origin: bottom center;
+    }
+}
+

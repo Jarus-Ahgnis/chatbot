@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Grievance Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Main Dashboard -->
+    <div id="dashboard">
+        <header class="dashboard-header">
+            <h1>Community Grievance Portal</h1>
+            <p>Your voice matters. Report issues and help us build a better community.</p>
+        </header>
+        <div class="grievance-cards-container">
+            <!-- Grievance cards remain the same -->
+             <div class="grievance-card" data-type="municipality">
+                <div class="card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10m0 10H6m12 0V10m0 10V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16h12zM2 20h20m-16 0V10m0 0V4a2 2 0 012-2h4a2 2 0 012 2v6m-8 10V10"/></svg>
+                </div>
+                <h3>Municipality</h3>
+                <p>Report issues like garbage, water, roads, etc.</p>
+            </div>
+            <div class="grievance-card" data-type="corruption">
+                <div class="card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </div>
+                <h3>Corruption</h3>
+                <p>Report bribery, fraud, or misuse of public funds.</p>
+            </div>
+            <div class="grievance-card" data-type="crime">
+                 <div class="card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h3>Crime</h3>
+                <p>Report theft, harassment, or other criminal activities.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Backdrop for when the chatbot is open -->
+    <div id="chatbot-backdrop" class="hidden"></div>
+
+    <!-- The "Quickball" icon to launch the chatbot -->
+    <div id="quickball-container">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <!-- The Chatbot Window (Now a corner widget) -->
+    <div id="chatbot-container" class="hidden">
+        <div id="chatbot-header">
+            <h3>Grievance Assistant</h3>
+            <button id="close-chatbot" title="Close Chat">&times;</button>
+        </div>
+        <div id="chatbot-messages">
+            <div id="typing-indicator">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+        <div id="chatbot-input-area">
+            <div id="action-button-container"></div>
+            <div id="file-preview-container"></div>
+            <form id="chatbot-form">
+                <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" disabled>
+                <input type="file" id="evidence-input" style="display: none;" accept="image/*,application/pdf">
+                <button type="button" id="attachment-button" title="Attach Evidence">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                </button>
+                <button type="submit" id="send-button" title="Send Message">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
